@@ -1,0 +1,721 @@
+/* Változók és Alapok */
+:root {
+    --primary: #2ecc71;
+    --dark: #2c3e50;
+    --light: #f8f9fa;
+    --white: #ffffff;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: var(--dark);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+/* Animációk definíciói */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes iconPop {
+    0% { transform: scale(0.8); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* Navigáció */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background: var(--white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    animation: slideInDown 0.6s ease;
+}
+
+.logo { 
+    font-size: 1.8rem; 
+    font-weight: bold; 
+    color: var(--primary);
+    animation: bounce 2s infinite;
+}
+
+.nav-links { 
+    list-style: none; 
+    display: flex; 
+    align-items: center; 
+    margin: 0; 
+}
+
+.nav-links li { margin-left: 25px; }
+
+.nav-links a { 
+    text-decoration: none; 
+    color: var(--dark); 
+    font-weight: 500; 
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav-links a:not(.btn-nav)::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:not(.btn-nav):hover::after {
+    width: 100%;
+}
+
+.nav-links a:hover { color: var(--primary); }
+
+.btn-nav { 
+    background: var(--primary); 
+    color: white !important; 
+    padding: 8px 20px; 
+    border-radius: 25px;
+    transition: var(--transition);
+    box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3);
+}
+
+.btn-nav:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(46, 204, 113, 0.5);
+}
+
+/* Hero */
+.hero {
+    height: 70vh;
+    background: linear-gradient(rgba(44, 62, 80, 0.7), rgba(44, 62, 80, 0.7)), 
+                url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    animation: fadeInDown 0.8s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent 0%, rgba(46, 204, 113, 0.05) 100%);
+    animation: pulse 3s infinite;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    animation: fadeInUp 1s ease;
+}
+
+.hero-content h1 { 
+    font-size: 3.5rem; 
+    margin-bottom: 1rem;
+    animation: fadeInUp 1.2s ease;
+}
+
+.hero-content p {
+    animation: fadeInUp 1.4s ease;
+}
+
+.btn-main {
+    background: var(--primary);
+    color: white;
+    padding: 15px 35px;
+    border: none;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 1.6s ease;
+}
+
+.btn-main::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: left 0.3s ease;
+}
+
+.btn-main:hover::before {
+    left: 100%;
+}
+
+.btn-main:hover { 
+    transform: translateY(-3px); 
+    box-shadow: 0 10px 25px rgba(46, 204, 113, 0.5);
+}
+
+/* Konténer és Grid */
+.container { max-width: 1200px; margin: 0 auto; padding: 60px 20px; }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.card {
+    background: var(--light);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    transition: var(--transition);
+    animation: fadeInUp 0.8s ease backwards;
+    border: 2px solid transparent;
+}
+
+.card:nth-child(1) { animation-delay: 0.1s; }
+.card:nth-child(2) { animation-delay: 0.2s; }
+.card:nth-child(3) { animation-delay: 0.3s; }
+
+.card:hover { 
+    transform: translateY(-10px); 
+    background: white; 
+    box-shadow: 0 15px 40px rgba(46, 204, 113, 0.15);
+    border-color: var(--primary);
+}
+
+.icon { 
+    font-size: 3rem; 
+    margin-bottom: 15px;
+    display: inline-block;
+    animation: iconPop 0.6s ease;
+}
+
+.card:hover .icon {
+    animation: bounce 0.5s ease;
+}
+
+/* Árazás */
+.pricing-container { 
+    padding: 80px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+}
+
+.price-card {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    border: 2px solid #eee;
+    position: relative;
+    animation: fadeInUp 0.8s ease backwards;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.price-card:nth-child(1) { animation-delay: 0.1s; }
+.price-card:nth-child(2) { animation-delay: 0.2s; }
+.price-card:nth-child(3) { animation-delay: 0.3s; }
+
+.price-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 15px 40px rgba(46, 204, 113, 0.2);
+    border-color: var(--primary);
+}
+
+.featured { 
+    border: 2px solid var(--primary); 
+    transform: scale(1.05);
+    box-shadow: 0 10px 40px rgba(46, 204, 113, 0.2);
+}
+
+.featured:hover {
+    transform: scale(1.05) translateY(-15px);
+}
+
+.badge {
+    position: absolute; 
+    top: -15px; 
+    left: 50%; 
+    transform: translateX(-50%);
+    background: var(--primary); 
+    color: white; 
+    padding: 6px 20px; 
+    border-radius: 20px; 
+    font-size: 0.85rem;
+    font-weight: 600;
+    animation: bounce 2s infinite;
+}
+
+.price { 
+    font-size: 2.5rem; 
+    font-weight: bold; 
+    margin: 20px 0; 
+    color: var(--primary);
+}
+
+.btn-buy {
+    width: 100%; 
+    padding: 12px; 
+    border: 2px solid var(--primary);
+    background: transparent; 
+    color: var(--primary); 
+    font-weight: bold;
+    border-radius: 10px; 
+    cursor: pointer; 
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    font-size: 1rem;
+}
+
+.btn-buy::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--primary);
+    z-index: -1;
+    transition: left 0.3s ease;
+}
+
+.btn-buy:hover {
+    color: white;
+    border-color: var(--primary);
+}
+
+.btn-buy:hover::before {
+    left: 0;
+}
+
+/* Ripple effekt */
+@keyframes ripple {
+    0% {
+        opacity: 1;
+        transform: scale(0);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1);
+    }
+}
+
+.btn-main,
+.btn-buy,
+.btn-nav,
+#calcBtn {
+    position: relative;
+    overflow: hidden;
+}
+
+.ripple {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    animation: ripple 0.6s ease-out;
+    pointer-events: none;
+}
+.calculator {
+    background: linear-gradient(135deg, var(--dark), #34495e);
+    color: white;
+    padding: 80px 60px;
+    border-radius: 30px;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto 60px;
+    animation: fadeInUp 0.8s ease;
+    box-shadow: 0 15px 40px rgba(44, 62, 80, 0.3);
+}
+
+.calculator h2 {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    animation: fadeInDown 0.8s ease;
+}
+
+.calc-box { 
+    margin-top: 30px;
+    animation: fadeInUp 1s ease;
+}
+
+.calc-box label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-right: 15px;
+}
+
+input[type="number"] {
+    padding: 12px 15px; 
+    border-radius: 10px; 
+    border: 2px solid var(--primary);
+    width: 80px; 
+    font-size: 1.2rem; 
+    margin: 0 10px;
+    background: white;
+    color: var(--dark);
+    transition: var(--transition);
+}
+
+input[type="number"]:focus {
+    outline: none;
+    box-shadow: 0 0 10px rgba(46, 204, 113, 0.5);
+}
+
+#result { 
+    margin-top: 25px; 
+    font-size: 1.3rem; 
+    color: var(--primary); 
+    font-weight: bold;
+    animation: fadeInUp 0.5s ease;
+}
+
+footer { text-align: center; padding: 40px; background: #f1f1f1; animation: fadeInUp 0.8s ease; }
+
+/* Szekciók általános */
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 50px;
+    color: var(--dark);
+    animation: fadeInDown 0.8s ease;
+}
+
+/* Miért Szekció */
+.why-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    padding: 80px 20px;
+}
+
+.problems-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.problem-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    animation: fadeInUp 0.8s ease backwards;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: var(--transition);
+    border-left: 4px solid var(--primary);
+}
+
+.problem-card:nth-child(1) { animation-delay: 0.1s; }
+.problem-card:nth-child(2) { animation-delay: 0.2s; }
+.problem-card:nth-child(3) { animation-delay: 0.3s; }
+.problem-card:nth-child(4) { animation-delay: 0.4s; }
+
+.problem-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(46, 204, 113, 0.15);
+}
+
+.problem-icon {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    animation: bounce 2s infinite;
+}
+
+.solution-box {
+    background: linear-gradient(135deg, var(--primary), #27ae60);
+    color: white;
+    padding: 50px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    animation: fadeInUp 1s ease;
+    box-shadow: 0 10px 40px rgba(46, 204, 113, 0.3);
+}
+
+.solution-box h3 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+/* Célcsoport Szekció */
+.target-section {
+    padding: 80px 20px;
+    background: white;
+}
+
+.target-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.target-card {
+    background: linear-gradient(135deg, #f8f9fa, #ffffff);
+    padding: 35px;
+    border-radius: 15px;
+    text-align: center;
+    animation: fadeInUp 0.8s ease backwards;
+    transition: var(--transition);
+    border: 2px solid transparent;
+}
+
+.target-card:nth-child(1) { animation-delay: 0.1s; }
+.target-card:nth-child(2) { animation-delay: 0.2s; }
+.target-card:nth-child(3) { animation-delay: 0.3s; }
+.target-card:nth-child(4) { animation-delay: 0.4s; }
+
+.target-card:hover {
+    transform: translateY(-8px);
+    background: white;
+    border-color: var(--primary);
+    box-shadow: 0 10px 30px rgba(46, 204, 113, 0.15);
+}
+
+.target-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    display: inline-block;
+    animation: iconPop 0.6s ease;
+}
+
+.target-card:hover .target-icon {
+    animation: bounce 0.5s ease;
+}
+
+/* Üzletmodell Szekció */
+.business-section {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+}
+
+.business-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto 60px;
+}
+
+.business-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    animation: fadeInUp 0.8s ease backwards;
+    transition: var(--transition);
+}
+
+.business-card:nth-child(1) { animation-delay: 0.1s; }
+.business-card:nth-child(2) { animation-delay: 0.2s; }
+
+.business-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(46, 204, 113, 0.15);
+}
+
+.business-card h3 {
+    color: var(--primary);
+    margin-bottom: 25px;
+    font-size: 1.3rem;
+}
+
+.revenue-list {
+    list-style: none;
+    padding: 0;
+}
+
+.revenue-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    animation: slideInLeft 0.5s ease backwards;
+}
+
+.revenue-list li:last-child {
+    border-bottom: none;
+}
+
+.future-box {
+    background: linear-gradient(135deg, var(--dark), #34495e);
+    color: white;
+    padding: 50px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    animation: fadeInUp 1s ease;
+}
+
+.future-box h3 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
+
+.future-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.future-item {
+    background: rgba(46, 204, 113, 0.2);
+    padding: 20px;
+    border-radius: 15px;
+    font-size: 1.1rem;
+    border: 1px solid var(--primary);
+    animation: fadeInUp 0.8s ease backwards;
+    transition: var(--transition);
+}
+
+.future-item:nth-child(1) { animation-delay: 0.1s; }
+.future-item:nth-child(2) { animation-delay: 0.2s; }
+.future-item:nth-child(3) { animation-delay: 0.3s; }
+.future-item:nth-child(4) { animation-delay: 0.4s; }
+
+.future-item:hover {
+    background: var(--primary);
+    transform: translateY(-5px);
+}
+
+/* Csapat Szekció */
+.team-section {
+    padding: 80px 20px;
+    background: white;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.team-card {
+    background: linear-gradient(135deg, #f8f9fa, #ffffff);
+    padding: 50px;
+    border-radius: 20px;
+    text-align: center;
+    animation: fadeInUp 0.8s ease backwards;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    transition: var(--transition);
+    border-left: 5px solid var(--primary);
+}
+
+.team-card:nth-child(1) { animation-delay: 0.1s; }
+.team-card:nth-child(2) { animation-delay: 0.3s; }
+
+.team-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(46, 204, 113, 0.15);
+    border-left-color: #27ae60;
+}
+
+.team-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    display: inline-block;
+    animation: iconPop 0.6s ease;
+}
+
+.team-card:hover .team-icon {
+    animation: bounce 0.5s ease;
+}
+
+.team-role {
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.team-tasks {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+}
+
+.team-tasks li {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    animation: slideInLeft 0.5s ease backwards;
+}
+
+.team-tasks li:last-child {
+    border-bottom: none;
+}
