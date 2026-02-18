@@ -1,4 +1,3 @@
-/* Változók és Alapok */
 :root {
     --primary: #2ecc71;
     --dark: #2c3e50;
@@ -16,7 +15,6 @@ body {
     scroll-behavior: smooth;
 }
 
-/* Animációk definíciói */
 @keyframes fadeInDown {
     from {
         opacity: 0;
@@ -74,7 +72,6 @@ body {
     100% { transform: scale(1); }
 }
 
-/* Navigáció */
 nav {
     display: flex;
     justify-content: space-between;
@@ -143,7 +140,6 @@ nav {
     box-shadow: 0 6px 20px rgba(46, 204, 113, 0.5);
 }
 
-/* Hero */
 .hero {
     height: 70vh;
     background: linear-gradient(rgba(44, 62, 80, 0.7), rgba(44, 62, 80, 0.7)), 
@@ -202,16 +198,6 @@ nav {
     animation: fadeInUp 1.6s ease;
 }
 
-.btn-main::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: rgba(255, 255, 255, 0.2);
-    transition: left 0.3s ease;
-}
 
 .btn-main:hover::before {
     left: 100%;
@@ -222,7 +208,6 @@ nav {
     box-shadow: 0 10px 25px rgba(46, 204, 113, 0.5);
 }
 
-/* Konténer és Grid */
 .container { max-width: 1200px; margin: 0 auto; padding: 60px 20px; }
 
 .grid {
@@ -264,7 +249,6 @@ nav {
     animation: bounce 0.5s ease;
 }
 
-/* Árazás */
 .pricing-container { 
     padding: 80px 20px;
     text-align: center;
@@ -359,7 +343,7 @@ nav {
     left: 0;
 }
 
-/* Ripple effekt */
+
 @keyframes ripple {
     0% {
         opacity: 1;
@@ -442,7 +426,7 @@ input[type="number"]:focus {
 
 footer { text-align: center; padding: 40px; background: #f1f1f1; animation: fadeInUp 0.8s ease; }
 
-/* Szekciók általános */
+
 .section-title {
     font-size: 2.5rem;
     text-align: center;
@@ -451,7 +435,7 @@ footer { text-align: center; padding: 40px; background: #f1f1f1; animation: fade
     animation: fadeInDown 0.8s ease;
 }
 
-/* Miért Szekció */
+
 .why-section {
     background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
     padding: 80px 20px;
@@ -511,7 +495,7 @@ footer { text-align: center; padding: 40px; background: #f1f1f1; animation: fade
     margin-bottom: 15px;
 }
 
-/* Célcsoport Szekció */
+
 .target-section {
     padding: 80px 20px;
     background: white;
@@ -558,7 +542,7 @@ footer { text-align: center; padding: 40px; background: #f1f1f1; animation: fade
     animation: bounce 0.5s ease;
 }
 
-/* Üzletmodell Szekció */
+
 .business-section {
     padding: 80px 20px;
     background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
@@ -653,7 +637,7 @@ footer { text-align: center; padding: 40px; background: #f1f1f1; animation: fade
     transform: translateY(-5px);
 }
 
-/* Csapat Szekció */
+
 .team-section {
     padding: 80px 20px;
     background: white;
